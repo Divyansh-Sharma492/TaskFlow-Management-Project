@@ -57,6 +57,81 @@
 <li><a href= "logout.html">Logout</a></li>
 </ul>
     </aside>
+     <div class ="analytics-container">
+                <div class ="analytics-card">
+            <h2>Task Completion Rate</h2>
+            <section class ="stats"><p>85%</p>
+            </section>
+            
+       </div>
+     <div class ="analytics-card">
+            <h2>Average Response Time</h2>
+            <section class ="stats"><p>2 days</p> </section>
+        </div>
+        <div class ="analytics-card">
+            <h2>Overdue Tasks</h2>
+        <section class ="stats">
+           <p>5</p></section>
+        </div>
+        <div class = " analytics card">
+            <h2>Velocity</h2>
+            <section class ="stats"><p> 75%</p>
+        </section>
+        </div>
+        <div class ="analytics-card">
+            <h2>Successful Completion Rate</h2>
+            <section class ="stats"><p>90%</p></section>
+        </div>
+
+           <!-- charts -->
+            <div class =" analytics-charts">
+        <section class ="charts">
+            <div  class =" chart card">
+               <div class =" chart header">
+                <div>
+                <h3>Monthly Chart</h3>
+                <p>Task completion trends over one month</p>
+                </div>
+                 </div>
+         <div class=" chart-container">
+            <canvas id="monthlyChart"></canvas>
+         </div>
+         </div>
+         </section>
+           </div>
+        <!--efficiency chart->-->
+        <div class = "chart-card">
+            <div class ="chart-header">
+                <div>
+                    <h3>Efficiency Chart</h3>
+                    <p>Task completion trends over one month</p>
+                </div>
+            </div>
+            <div class ="chart-container">
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+        <!-- quick insights-->
+         <section  class = " bottom-section">
+
+         <div class="insights- card">
+            <div class ="section-heading"><h3>Quick Insights</h3>
+            <p>Get a quick overview of your task performance</p>
+          <!-- doughnut chart productivity chart-->
+            <div  class = " productivity-card">
+                <div class = " section -heading">
+                    <h3>Productivity Chart</h3>
+                    <p>Task completion trends by week days </p>
+                </div>
+               <div class="productivity-chart" >
+                <canvas id="productivityChart">
+
+                </canvas>
+               </div> 
+
+    
+    
+
+    </div>
    
     </body>
 </html>
