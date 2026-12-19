@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> TaskFlow Management </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class ="logo"></div>
+    <div class ="header"><b>TaskFlow Management</b></div>
+    <!-- page heading -->
+    <div class ="page-heading"> 
+    <h2> Analytics  and Reports</h2>
+    <p> Detailed Insight of Your Tasks and Performance</p>
+    
+<!-- search bar-->
+<div class = "search-bar">
+    <input type="text" placeholder="Search tasks, projects">
+    <button>Search</button>
+
+</div>
+<!-- add task features-->
+ <section class="task-section">
+
+    <h2>My Tasks</h2>
+
+    <div class="task-input">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter your task"
+        >
+
+        <select id="taskCategory">
+            <option value="Design">Design</option>
+            <option value="Development">Development</option>
+            <option value="Testing">Testing</option>
+            <option value="Documentation">Documentation</option>
+        </select>
+
+        <input type="date" id="taskDeadline">
+
+        <button id="addTaskBtn">Add Task</button>
+
+    </div>
+
+    <div id="taskList"></div>
+
+</section>
+<!--notifications-->
+<button class="notifications">
+    <span class="notification-dot"></span>
+</button>
+<div class ="profile">
+    <div class ="profile-avatar"></div>
+    <div class ="profile-name">
+    <strong> Be confident</strong>
+    <small>Hey EDITH</small>
+    </div>
+    </div>    
+</div>
+ <span class = "dropdown-arrow"></span>
+
+     <div class=" main">
+    <div  class ="navigation">
+
+    </div>
+    <!-- sidebar-->
+    <aside class ="sidebar" >
+        <ul>
+            <li><a href= "#">Dashboard</a></li>
+            <li><a href= "#">Projects</a></li>
+            <li><a href= "#">Tasks</a></li>
+            <li><a href= "#">Analytics</a></li>
+            <li> <a href ="#">Calender</a></li>
+            <li ><a href ="#">Reports</a></li>
+            <li> <a href ="#">Team</a></li>
+            <li><a href = "#">Messages</a></li>
+        </ul>
+        <p> General</p>
+<ul>
+    <li><a href= "settings.html">Settings</a></li>
+<li><a href= "help.html">Help</a></li>
+<li><a href= "logout.html">Logout</a></li>
+</ul>
+    </aside>
+<!-- analytics content -->  
+     <section class ="analytics-container">
+        <div class ="analytics-card">
+            <h3>Task Completion Rate</h3>
+            <p>85%</p>
+        </div>
+     <div class ="analytics-card">
+            <h3>Average Response Time</h3>
+        <p>2 days</p>
+    </div>
+        <div class ="analytics-card">
+            <h3>Overdue Tasks</h3>
+            <p>5</p>
+        </div>
+        <div class = "analytics-card">
+            <h3>Velocity</h3>
+            <p> 75%</p>
+        </div>
+
+        </section>
+        </div>
+        <section>
+        <div class="analytics-line">
+            <h3>Successful Completion Rate</h3>
+           <p>90%</p>
+        </div>
+        </section>
+    </section>
+
+           <!-- charts -->
+            <div class="charts">
+
+                <div class="chart-header">
+                    <h3>Monthly Task Completion</h3>
+                    <p></p>
+                </div>
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+        
+        
+        <!--efficiency chart->-->
+        <div class = "chart-card">
+            <div class ="chart-header">
+                    <h3>Efficiency Chart</h3>
+                    <p>Task completion trends over one month</p>
+              </div>
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+       
+
+       
+         <!-- bottom section-->
+         <section  class = "bottom-section">
+ <!-- quick insights-->
+         <div class="insights-card">
+        <div class="section-heading">
+            <h3>Quick Insights</h3>
+            <p>Get a quick overview of your task performance</p>
+        </div>
+    </div>
+          <!-- doughnut chart productivity chart-->
+            <div  class = " productivity-card">
+                <div class = " section -heading">
+                    <h3>Productivity Chart</h3>
+                    <p>Task completion trends by week days </p>
+                </div>
+               <div class="productivity-chart" >
+                <canvas id="productivityChart">
+
+                </canvas>
+               </div>
+               </div> 
+             </section>
+               <!-- tasks by category card-->
+               <div class ="category-card">
+                <div class = "section-heading">
+                <h2>Tasks by Category</h2>
+                <section class = "category-chart">
+                    <ul>
+                        <li class = "category-item">Design</li>
+                        <li class = "category-item">Development</li>
+                        <li class = "category-item">Testing</li>
+                        <li class = "category-item">Documentation</li>
+                        <li class = "category-item">Deployment</li>
+                        <li class = "category-item">Maintenance</li>
+                        <li class = "category-item">Data Structure and algorithms</li>
+                    </ul>
+                    
+                </section >
+    
+                </div>
+               </div>
+
+
+            </div>
+     </body>
+</html>
