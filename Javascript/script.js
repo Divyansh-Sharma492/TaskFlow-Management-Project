@@ -1,0 +1,107 @@
+const taskInput = document.getElementById("taskInput");
+
+const taskCategory = document.getElementById("taskCategory");
+
+const taskDeadline = document.getElementById("taskCategory");
+
+const addTaskBtn = document.getElementById("addTaskBtn");
+
+const taskList = document.getElementById("taskList");
+
+let tasks = [];
+
+addTaskBtn.addEventListener("click", function() {
+
+    const taskName = taskInput.value.trim();
+    const description = taskDescription.value.trim();
+    const category = taskCategory.value;
+    const priority = taskPriority.value;
+    const deadline = taskDeadline.value;
+
+      if (!taskName || !description || !category || !priority || !deadline) {
+        alert("Please fill all task details");
+        return;
+    }
+ // Duplicate validation
+
+    const duplicate = tasks.some(function(task) {
+        return task.name.toLowerCase() === taskName.toLowerCase();
+    });
+
+     if (duplicate) {
+        alert("Task already exists");
+        return;
+    }
+    // Deadline validation
+
+    const today = new Date().toISOString().split("T")[0];
+
+    if (deadline < today) {
+        alert("Please select a valid deadline");
+        return;
+    }
+    //create the task object
+const task = {
+        id: crypto.randomUUID(),
+        name: taskName,
+        description: description,
+        category: category,
+        priority: priority,
+        deadline: deadline,
+        status: "Pending",
+        createdAt: new Date().toISOString(),
+        updatedAt: null
+    };
+   //store task feature
+
+    tasks.push(task);
+
+    displayTasks();
+// reset form 
+   
+    taskInput.value = "";
+    taskDescription.value = "";
+    taskCategory.value = "";
+    taskPriority.value = "";
+    taskDeadline.value = "";
+
+});
+
+function displayTasks() {
+
+    taskList.innerHTML = "";
+
+    tasks.forEach(function(task) {
+
+        const taskElement = document.createElement("div");
+        taskElement.className="task-card";
+        
+        const title = document.createElement("h3");
+        title.textContent = task.name;
+
+        const description = document.createElement("p");
+        description.textContent = task.description;
+   const details = document.createElement("p");
+        details.textContent =
+            task.category + " | " +
+            task.priority + " | " +
+            task.status;
+
+        const deadline = document.createElement("p");
+        deadline.textContent = "Deadline: " + task.deadline;
+
+        taskElement.append(
+            title,
+            description,
+            details,
+            deadline
+        );
+
+        taskList.appendChild(taskElement);
+
+
+        
+
+    });
+
+}
