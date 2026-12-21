@@ -4,12 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> TaskFlow Management </title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="Javascript/script.js"></script>
 </head>
 <body>
-    <div class ="logo"></div>
-    <div class ="header"><b>TaskFlow Management</b></div>
+    <header class ="header-container">
+      <div class="logo"></div>
+
+    <div class="header">
+        <b>TaskFlow Management</b>
+    </div>
+
+    <div class="profile">
+         <button class="notifications">
+            <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-avatar"></div>
+
+        <div class="profile-name">
+            <strong>Be confident</strong>
+            <small>Hey EDITH</small>
+        </div>
+         <span class="dropdown-arrow"></span>
+
+    </div>
+</header>
     <!-- page heading -->
     <div class ="page-heading"> 
     <h2> Analytics  and Reports</h2>
@@ -19,49 +39,8 @@
 <div class = "search-bar">
     <input type="text" placeholder="Search tasks, projects">
     <button>Search</button>
-
 </div>
-<!-- add task features-->
- <section class="task-section">
-
-    <h2>My Tasks</h2>
-
-    <div class="task-input">
-
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter your task"
-        >
-        <textarea id ="taskDescription"
-        placeholder="enter the description"
-        ></textarea>
-
-        <select id="taskCategory">
-            <option value ="">select category</option>
-
-            <option value="Design">Design</option>
-            <option value="Development">Development</option>
-            <option value="Testing">Testing</option>
-            <option value="Documentation">Documentation</option>
-        </select>
-        <select id ="taskpriority">
-            <option value="">select priority</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-        </select>
-        
-
-        <input type="date" id="taskDeadline">
-
-        <button id="addTaskBtn">Add Task</button>
-
-    </div>
-
-    <div id="taskList"></div>
-
-</section>
+</div>
 <!--notifications-->
 <button class="notifications">
     <span class="notification-dot"></span>
@@ -75,11 +54,9 @@
     </div>    
 </div>
  <span class = "dropdown-arrow"></span>
-
-     <div class=" main">
-    <div  class ="navigation">
-
-    </div>
+<!--main content-->
+<main class="main">
+    
     <!-- sidebar-->
     <aside class ="sidebar" >
         <ul>
@@ -98,7 +75,8 @@
 <li><a href= "help.html">Help</a></li>
 <li><a href= "logout.html">Logout</a></li>
 </ul>
-    </aside>
+</aside>
+<div class ="dashboard-content">
 <!-- analytics content -->  
      <section class ="analytics-container">
         <div class ="analytics-card">
@@ -118,13 +96,60 @@
             <p> 75%</p>
         </div>
 
-        </section>
+     </section>
+        <!-- my task layout task workspace-->
+         <section class="task-section">
+        <div class="task-heading">
+           <div>
+
+    <h2>My Tasks</h2>
+    <p> Manage ,Organize and Track your Productivity</p>
+</div>
+ <span class="workspace-label">TASK WORKSPACE</span>
+    </div>
+    <div class="task-input">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter your task"
+        >
+        <textarea id ="taskDescription"
+        placeholder="enter the description"
+        ></textarea>
+
+        <select id="taskCategory">
+            <option value ="">select category</option>
+
+            <option value="Design">Design</option>
+            <option value="Development">Development</option>
+            <option value="Testing">Testing</option>
+            <option value="Documentation">Documentation</option>
+        </select>
+        <select id ="taskPriority">
+            <option value="">select priority</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+        
+
+        <input type="date" id="taskDeadline">
+
+        <button id="addTaskBtn">Add Task</button>
+
+    </div>
+
+    <div id="taskList"></div>
+    </section>
+
+        <!-- analytics line chart-->
         </div>
-        <section>
-        <div class="analytics-line">
+        <section class="analytics-line">
+        
             <h3>Successful Completion Rate</h3>
            <p>90%</p>
-        </div>
+        
         </section>
     </section>
 
@@ -164,7 +189,7 @@
     </div>
           <!-- doughnut chart productivity chart-->
             <div  class = " productivity-card">
-                <div class = " section -heading">
+                <div class = " section-heading">
                     <h3>Productivity Chart</h3>
                     <p>Task completion trends by week days </p>
                 </div>
@@ -176,26 +201,98 @@
                </div> 
              </section>
                <!-- tasks by category card-->
-               <div class ="category-card">
-                <div class = "section-heading">
-                <h2>Tasks by Category</h2>
-                <section class = "category-chart">
-                    <ul>
-                        <li class = "category-item">Design</li>
-                        <li class = "category-item">Development</li>
-                        <li class = "category-item">Testing</li>
-                        <li class = "category-item">Documentation</li>
-                        <li class = "category-item">Deployment</li>
-                        <li class = "category-item">Maintenance</li>
-                        <li class = "category-item">Data Structure and algorithms</li>
-                    </ul>
-                    
-                </section >
-    
-                </div>
-               </div>
+               <section class ="category-card">
+                <div class = "category-heading">
+                <div>
+        <h2>Tasks by Category</h2>
 
+        <p>
+            Track your work across different areas
+        </p>
+    </div>
 
+    <span class="workspace-label">
+        CATEGORY OVERVIEW
+    </span>
+
+</div>
             </div>
-     </body>
+                
+        
+                <d  class = "category-chart">
+<div class="category-item">
+            <div class="category-info">
+                <span>Design</span>
+                <span class="category-count">Design tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress design"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Development</span>
+                <span class="category-count">Development tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress development"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Testing</span>
+                <span class="category-count">Testing tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress testing"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Documentation</span>
+                <span class="category-count">Documentation tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress documentation"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Deployment</span>
+                <span class="category-count">Deployment tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress deployment"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Maintenance</span>
+                <span class="category-count">Maintenance tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress maintenance"></div>
+            </div>
+        </div>
+
+        <div class="category-item">
+            <div class="category-info">
+                <span>Data Structures and Algorithms</span>
+                <span class="category-count">DSA tasks</span>
+            </div>
+            <div class="category-track">
+                <div class="category-progress dsa">
+
+                </div>
+             </div>
+            </div>
+          </section>
+     </div>
+    </main>
+    </body>
 </html>

@@ -99,9 +99,91 @@ function displayTasks() {
 
         taskList.appendChild(taskElement);
 
+        //display tasks;
+        function displaytask(){
+        taskList.innerHTML = "";
 
-        
+     if (tasks.length === 0) {
 
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.textContent = "No tasks available. Add your first task.";
+
+        taskList.appendChild(emptyMessage);
+
+        return;
+    }
+        }
+         tasks.forEach(function(task) {
+
+        // Create task card
+
+        const taskElement = document.createElement("div");
+
+        taskElement.className = "task-card";
+
+        // Task title
+
+        const title = document.createElement("h3");
+         title.textContent =task.name;
+          // Task description
+
+        const description = document.createElement("p");
+
+        description.textContent = task.description;
+
+        // Category
+
+        const category = document.createElement("span");
+
+        category.className = "task-category";
+
+        category.textContent = task.category;
+
+        // Priority
+
+        const priority = document.createElement("span");
+
+        priority.className = "task-priority";
+
+        priority.textContent = task.priority;
+
+        // Status
+
+        const status = document.createElement("span");
+
+        status.className = "task-status";
+
+        status.textContent = task.status;
+
+        // Deadline
+
+        const deadline = document.createElement("p");
+
+        deadline.textContent = "Deadline: " + task.deadline;
+
+        // Task ID js
+
+        const taskId = document.createElement("small");
+       taskId.textContent = "Task ID: " + task.id;
+
+        // Add elements to card
+         taskElement.append(
+            title,
+            description,
+            category,
+            priority,
+            status,
+            deadline,
+            taskId
+        );
+
+        taskList.appendChild(taskElement);
+    
+
+   });
     });
-
 }
+
+
+
