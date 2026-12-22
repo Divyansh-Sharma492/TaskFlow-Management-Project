@@ -2,13 +2,18 @@ const taskInput = document.getElementById("taskInput");
 
 const taskCategory = document.getElementById("taskCategory");
 
-const taskDeadline = document.getElementById("taskCategory");
+const taskDeadline = document.getElementById("taskDeadline");
+
+const taskDescription = document.getElementById("taskDescription");
+
+const taskPriority = document.getElementById("taskPriority");
 
 const addTaskBtn = document.getElementById("addTaskBtn");
 
 const taskList = document.getElementById("taskList");
 
 let tasks = [];
+let editTaskId = null;
 
 addTaskBtn.addEventListener("click", function() {
 
@@ -39,7 +44,7 @@ addTaskBtn.addEventListener("click", function() {
     if (deadline < today) {
         alert("Please select a valid deadline");
         return;
-    }
+    } 
     //create the task object
 const task = {
         id: crypto.randomUUID(),
@@ -121,7 +126,7 @@ function displayTasks() {
         const taskElement = document.createElement("div");
 
         taskElement.className = "task-card";
-
+ 
         // Task title
 
         const title = document.createElement("h3");
@@ -166,6 +171,18 @@ function displayTasks() {
 
         const taskId = document.createElement("small");
        taskId.textContent = "Task ID: " + task.id;
+       // Edit Button
+
+ const editBtn = document.createElement("button");
+
+editBtn.textContent = "Edit";
+
+editBtn.className = "edit-btn";
+
+editBtn.addEventListener("click", function() {
+    editTask(task.id);
+});
+
 
         // Add elements to card
          taskElement.append(
@@ -175,14 +192,37 @@ function displayTasks() {
             priority,
             status,
             deadline,
-            taskId
+            taskId,
+            editBtn
         );
 
         taskList.appendChild(taskElement);
+
     
 
    });
     });
+}
+function editTask(id) {
+
+    const task = tasks.find(function(task) {
+        return task.id === id;
+    });
+
+    if (!task) {
+        alert("Task not found");
+        return;
+    }
+
+    taskInput.value = task.name;
+    taskDescription.value = task.description;
+    taskCategory.value = task.category;
+    taskPriority.value = task.priority;
+    taskDeadline.value = task.deadline;
+
+    editTaskId = id;
+
+    addTaskBtn.textContent = "Update Task";
 }
 
 
