@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> TaskFlow Management </title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="Javascript/script.js"></script>
-    
+    <script src="Javascript/script.js" defer></script>
+    <!-- defer makes js execute after the html has been parsed
+     .1 it helps ensure your edit and add task event listener can find their
+     buttons
+     2 it prevents your dom elemnets from being accessed before they exist-->
 
 </head>
 <body>
@@ -44,18 +47,7 @@
 </div>
 </div>
 <!--notifications-->
-<button class="notifications">
-    <span class="notification-dot"></span>
-</button>
-<div class ="profile">
-    <div class ="profile-avatar"></div>
-    <div class ="profile-name">
-    <strong> Be confident</strong>
-    <small>Hey EDITH</small>
-    </div>
-    </div>    
-</div>
- <span class = "dropdown-arrow"></span>
+
 <!--main content-->
 <main class="main">
     
@@ -153,7 +145,6 @@
            <p>90%</p>
         
         </section>
-    </section>
 
            <!-- charts -->
             <div class="charts">
@@ -221,7 +212,7 @@
             </div>
                 
         
-                <d  class = "category-chart">
+                <div  class = "category-chart">
 <div class="category-item">
             <div class="category-info">
                 <span>Design</span>
@@ -288,11 +279,10 @@
                 <span class="category-count">DSA tasks</span>
             </div>
             <div class="category-track">
-                <div class="category-progress dsa">
-
-                </div>
+                <div class="category-progress dsa">                </div>
              </div>
-            </div>
+         </div>
+         </div>
           </section>
      </div>
     </main>

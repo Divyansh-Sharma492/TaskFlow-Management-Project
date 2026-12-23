@@ -28,10 +28,12 @@ addTaskBtn.addEventListener("click", function() {
         return;
     }
  // Duplicate validation
-
-    const duplicate = tasks.some(function(task) {
-        return task.name.toLowerCase() === taskName.toLowerCase();
-    });
+const duplicate = tasks.some(function(task) {
+    return (
+        task.name.toLowerCase() === taskName.toLowerCase() &&
+        task.id !== editTaskId
+    );
+});
 
      if (duplicate) {
         alert("Task already exists");
