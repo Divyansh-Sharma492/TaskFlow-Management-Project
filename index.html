@@ -74,8 +74,8 @@
 <!-- analytics content -->  
      <section class ="analytics-container">
         <div class ="analytics-card">
-            <h3>Task Completion Rate</h3>
-            <p>85%</p>
+            <h3>Task </h3>
+            <p id =completed-tasks>0%</p>
         </div>
      <div class ="analytics-card">
             <h3>Average Response Time</h3>
@@ -89,6 +89,29 @@
             <h3>Velocity</h3>
             <p> 75%</p>
         </div>
+         <div class="analytics-card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Completed Tasks</h3>
+        <p id="completedTasks">0</p>
+    </div>
+
+    <div class="analytics-card">
+        <h3>Pending Tasks</h3>
+        <p id="pendingTasks">0</p>
+    </div>
+<div class="analytics-card">
+    <h3>Development Errors</h3>
+    <p id="developmentErrors">0</p>
+</div>
+
+<div class="analytics-card">
+    <h3>Tasks to Fix</h3>
+    <p id="tasksToFix">0</p>
+</div>
 
      </section>
         <!-- my task layout task workspace-->
@@ -142,7 +165,7 @@
         <section class="analytics-line">
         
             <h3>Successful Completion Rate</h3>
-           <p>90%</p>
+           <p id = "completionRate">90%</p>
         
         </section>
 

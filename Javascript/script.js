@@ -56,13 +56,15 @@ const task = {
         priority: priority,
         deadline: deadline,
         status: "Pending",
+        developmentError: false,
+        needsFix: false,
         createdAt: new Date().toISOString(),
         updatedAt: null
     };
    //store task feature
 
     tasks.push(task);
-
+saveTasks();
     displayTasks();
 // reset form 
    
@@ -73,6 +75,7 @@ const task = {
     taskDeadline.value = "";
 
 });
+//display tasks operations crud
 
 function displayTasks() {
 
@@ -105,8 +108,27 @@ function displayTasks() {
         );
 
         taskList.appendChild(taskElement);
+        updateDashboard();
+// create the delete function  which  agree for our opinion either to delete it ir not
+function deleteTask(id) {
 
-        //display tasks;
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this task?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    tasks = tasks.filter(function(task) {
+        return task.id !== id;
+    });
+
+    displayTasks();
+
+}// crud operations  are currently stores in   tasks array
+// they will get disappear when the browser refreshes unless we 
+//and for that  reason for persistance storage  we can implement local storage         //display tasks;
         function displaytask(){
         taskList.innerHTML = "";
 
@@ -138,6 +160,7 @@ function displayTasks() {
         const description = document.createElement("p");
 
         description.textContent = task.description;
+        
 
         // Category
 
@@ -156,13 +179,35 @@ function displayTasks() {
         priority.textContent = task.priority;
 
         // Status
+        const statusSelect = document.createElement("select");
 
-        const status = document.createElement("span");
+        statusSelect.className = "task-status";
 
-        status.className = "task-status";
+        const statuses = ["Pending", "In Progress", "Completed"];
 
-        status.textContent = task.status;
+        statuses.forEach(function(status) {
+            const option = document.createElement("option");
 
+            option.value = status;
+            option.textContent = status;
+
+            statusSelect.appendChild(option);
+});
+
+statusSelect.value = task.status || "Pending";
+       
+// eventlistener of status management
+statusSelect.addEventListener("change", function() {
+
+    task.status = statusSelect.value;
+
+    task.updatedAt = new Date().toISOString();
+
+    saveTasks();
+
+    displayTasks();
+
+});
         // Deadline
 
         const deadline = document.createElement("p");
@@ -184,6 +229,15 @@ editBtn.className = "edit-btn";
 editBtn.addEventListener("click", function() {
     editTask(task.id);
 });
+//delete operation 
+const deleteBtn = document.createElement("button");
+
+deleteBtn.textContent = "Delete";
+deleteBtn.className = "delete-btn";
+
+deleteBtn.addEventListener("click", function() {
+    deleteTask(task.id);
+});
 
 
         // Add elements to card
@@ -192,13 +246,14 @@ editBtn.addEventListener("click", function() {
             description,
             category,
             priority,
-            status,
+            statusSelect,
             deadline,
             taskId,
-            editBtn
-        );
-
-        taskList.appendChild(taskElement);
+            editBtn,
+            deleteBtn
+         );
+// add  to task list 
+        taskList.Child(taskElement);
 
     
 
@@ -226,6 +281,9 @@ function editTask(id) {
 
     addTaskBtn.textContent = "Update Task";
 }
-
-
-
+// local storage functions to store 
+function saveTasks() {
+    localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
+}
+ // Update analytics
+    updateDashboard()
