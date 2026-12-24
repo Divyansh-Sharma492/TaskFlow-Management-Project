@@ -6,6 +6,10 @@
     <title> TaskFlow Management </title>
     <link rel="stylesheet" href="css/style.css">
     <script src="Javascript/script.js" defer></script>
+    <script src ="Javascript/dashboard.js "defer></script>
+    <script src ="Javascript/localstorage.js"defer></script>
+    <script src ="Javascript/statusmanagement.js"defer ></script>
+    <script  src="Javascript/task.js" defer></script>
     <!-- defer makes js execute after the html has been parsed
      .1 it helps ensure your edit and add task event listener can find their
      buttons
@@ -83,7 +87,7 @@
     </div>
         <div class ="analytics-card">
             <h3>Overdue Tasks</h3>
-            <p>5</p>
+            <p id = "overdueTasks">5</p>
         </div>
         <div class = "analytics-card">
             <h3>Velocity</h3>
@@ -106,6 +110,8 @@
 <div class="analytics-card">
     <h3>Development Errors</h3>
     <p id="developmentErrors">0</p>
+    <button id="fixErrorBtn">Fix Error</button>
+
 </div>
 
 <div class="analytics-card">
