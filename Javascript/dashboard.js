@@ -9,6 +9,14 @@ function updateDashboard() {
     const pending = tasks.filter(function(task) {
         return task.status === "Pending";
     }).length;
+    //development error functionalities
+const overdue = tasks.filter(function(task) {
+    return (
+        task.deadline < new Date().toISOString().split("T")[0] &&
+        task.status !== "Completed"
+    );
+}).length;
+
 
     const developmentErrors = tasks.filter(function(task) {
         return task.developmentError === true;
@@ -21,43 +29,19 @@ function updateDashboard() {
     const completionRate = total === 0
         ? 0
         : Math.round((completed / total) * 100);
+     const taskVelocity = completed;
   document.getElementById("totalTasks").textContent = total;
     document.getElementById("completedTasks").textContent = completed;
     document.getElementById("pendingTasks").textContent = pending;
     document.getElementById("completionRate").textContent = completionRate + "%";
-
+document.getElementById("overdueTasks").textContent = overdue;
     document.getElementById("developmentErrors").textContent = developmentErrors;
     document.getElementById("tasksToFix").textContent = tasksToFix;
+     document.getElementById("taskVelocity").textContent = taskVelocity;
+
 }
-//development error functionalities
-const overdue = tasks.filter(function(task) {
-    return (
-        task.deadline < new Date().toISOString().split("T")[0] &&
-        task.status !== "Completed"
-    );
-}).length;
-const developmentErrors = tasks.filter(function(task) {
-    return task.developmentError === true;
-}).length;
-document.getElementById("developmentErrors").textContent = developmentErrors;
 
-const tasksToFix = tasks.filter(function(task) {
-    return task.needsFix === true;
-}).length;
-document.getElementById("tasksToFix").textContent = tasksToFix;
-const completed = tasks.filter(function(task) {
-    return task.status === "Completed";
-}).length;
-document.getElementById("completedTasks").textContent = completed;
-//velocity functionality
-
-const taskVelocity = tasks.filter(function(task) {
-    return task.status === "Completed";
-}).length;
-document.getElementById("taskVelocity").textContent = taskVelocity;
-//error btn
-document.getElementById("fixErrorBtn").addEventListener("click", showTasksToFix);
-//
+// Show tasks that need fixing
 function showTasksToFix() {
     const tasksToFixList = tasks.filter(function(task) {
         return task.needsFix === true;
@@ -69,4 +53,11 @@ function showTasksToFix() {
     }
 
     alert("Tasks needing fixes: " + tasksToFixList.length);
+}
+
+// Fix Error button
+const fixErrorBtn = document.getElementById("fixErrorBtn");
+
+if (fixErrorBtn) {
+    fixErrorBtn.addEventListener("click", showTasksToFix);
 }
