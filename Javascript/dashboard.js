@@ -37,7 +37,7 @@ const overdue = tasks.filter(function(task) {
 document.getElementById("overdueTasks").textContent = overdue;
     document.getElementById("developmentErrors").textContent = developmentErrors;
     document.getElementById("tasksToFix").textContent = tasksToFix;
-     document.getElementById("taskVelocity").textContent = taskVelocity;
+    document.getElementById("taskVelocity").textContent = taskVelocity;
 
 }
 

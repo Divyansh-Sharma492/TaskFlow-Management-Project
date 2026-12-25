@@ -701,7 +701,7 @@ d-footer {
     float:left;
     width: 100px;
     min-height:650px;
-    padding: 20px 15px;
+    padding: 24px 14px;
     background: var(--sidebar);
     border : 1px solid var(--border);
     border-radius: var(--radius);
@@ -715,20 +715,24 @@ d-footer {
 }
 .sidebar ul {
     list-style: none;
+    padding : 0;
+    margin :0;
+
 }
 
 .sidebar li {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 .sidebar a {
-    display: block;
+    display: flex;
+    align-items: center;
     padding: 10px 9px;
     color: var(--cyan);
     font-size: 12px;
     text-decoration: none;
     border-radius: 7px;
-    width :200px;
+    width :100%;
     transition: 0.2s ease;
 }
 .sidebar a:hover
@@ -738,21 +742,28 @@ d-footer {
     box-shadow: var(--glow-blue);
     transform: translateX(4px);
 }
+.sidebar a.active {
+    background: var(--primary);
+    color: var(--cyan);
+    box-shadow: var(--glow-blue);
+}
 
 /* ANALYTICS MAIN CONTAINER */
 .main {
     display :grid;
-    grid-template-columns: 220px minmax(0,1fr);
+    grid-template-columns: 200px minmax(0,1fr);
     gap:22px;
     align-items:start;
+    width:100%;
 }
 
 .analytics-container {
     margin-left: 0px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
     align-items: stretch;
+    width: 100%;
 
 }
 /* Analytics cards*/

@@ -286,16 +286,4 @@ function saveTasks() {
     localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
 }
  // Update analytics
-    updateDashboard()
-    const pending = tasks.filter(function(task) {
-    return task.status === "Pending";
-}).length;
-document.getElementById("pendingTasks").textContent = pending;
-
-const overdue = tasks.filter(function(task) {
-    return (
-        task.deadline < new Date().toISOString().split("T")[0] &&
-        task.status !== "Completed"
-    );
-}).length;
-document.getElementById("overdueTasks").textContent = overdue;
+updateDashboard()
