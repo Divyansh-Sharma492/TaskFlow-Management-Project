@@ -13,6 +13,9 @@ console.log("All Tasks:", tasks);
     const pending = tasks.filter(function(task) {
         return task.status === "Pending";
     }).length;
+    const inProgress = tasks.filter(function(task) {
+    return task.status === "In Progress";
+}).length;
     //development error functionalities
 const overdue = tasks.filter(function(task) {
     return (
@@ -37,6 +40,7 @@ const overdue = tasks.filter(function(task) {
   document.getElementById("totalTasks").textContent = total;
     document.getElementById("completedTasks").textContent = completed;
     document.getElementById("pendingTasks").textContent = pending;
+    document.getElementById("inProgressTasks").textContent = inProgress;
     document.getElementById("completionRate").textContent = completionRate + "%";
 document.getElementById("overdueTasks").textContent = overdue;
     document.getElementById("developmentErrors").textContent = developmentErrors;

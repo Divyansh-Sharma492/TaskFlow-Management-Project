@@ -91,11 +91,35 @@ function displayTasks() {
 
         const description = document.createElement("p");
         description.textContent = task.description;
-   const details = document.createElement("p");
-        details.textContent =
-            task.category + " | " +
-            task.priority + " | " +
-            task.status;
+
+const details = document.createElement("p");
+details.textContent = task.category + " | " + task.priority;
+
+// Create status dropdown
+const statusSelect = document.createElement("select");
+
+const statuses = ["Pending", "In Progress", "Completed"];
+
+statuses.forEach(function(status) {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status;
+
+    if (task.status === status) {
+        option.selected = true;
+    }
+
+    statusSelect.appendChild(option);
+});
+
+// Update task status
+statusSelect.addEventListener("change", function() {
+    task.status = statusSelect.value;
+    task.updatedAt = new Date().toISOString();
+
+    saveTasks();
+    displayTasks();
+});
 
         const deadline = document.createElement("p");
         deadline.textContent = "Deadline: " + task.deadline;
@@ -104,7 +128,8 @@ function displayTasks() {
             title,
             description,
             details,
-            deadline
+            deadline,
+            statusSelect
         );
 
         taskList.appendChild(taskElement);
