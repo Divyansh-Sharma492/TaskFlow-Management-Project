@@ -81,7 +81,7 @@ if (editTaskId !== null) {
     return;
 }
     //create the task object
-const task = {
+    const task= {
         id: crypto.randomUUID(),
         name: taskName,
         description: description,
@@ -92,7 +92,8 @@ const task = {
         developmentError: false,
         needsFix: false,
         createdAt: new Date().toISOString(),
-        updatedAt: null
+        updatedAt: null,
+        subtasks:[]
     };
    //store task feature
 
@@ -113,8 +114,15 @@ saveTasks();
 function displayTasks() {
 
     taskList.innerHTML = "";
+//category filtering 
+     const selectedCategory = filterCategory.value;
 
-    tasks.forEach(function(task) {
+    const filteredTasks = selectedCategory === ""
+        ? tasks
+        : tasks.filter(function(task) {
+            return task.category === selectedCategory;
+        });
+       filteredTasks.forEach(function(task) {
 
         const taskElement = document.createElement("div");
         taskElement.className="task-card";
@@ -163,13 +171,113 @@ editBtn.textContent = "Edit";
 editBtn.addEventListener("click", function() {
     editTask(task.id);
 });
+//subtask
+const subtaskSection = document.createElement("div");
+    subtaskSection.className = "subtask-section";
+
+    const subtaskHeading = document.createElement("h4");
+    subtaskHeading.textContent = "Subtasks";
+
+    const subtaskInput = document.createElement("input");
+    subtaskInput.type = "text";
+    subtaskInput.placeholder = "Enter a subtask";
+
+    const addSubtaskBtn = document.createElement("button");
+    addSubtaskBtn.textContent = "Add Subtask";
+
+    subtaskSection.append(
+        subtaskHeading,
+        subtaskInput,
+        addSubtaskBtn
+    );
+     // Add new subtask
+    addSubtaskBtn.addEventListener("click", function() {
+
+        const subtaskName = subtaskInput.value.trim();
+
+        if (subtaskName === "") {
+            alert("Please enter a subtask!");
+            return;
+        }
+
+        if (!task.subtasks) {
+            task.subtasks = [];
+        }
+
+        task.subtasks.push({
+            id: crypto.randomUUID(),
+            name: subtaskName,
+            completed: false
+        });
+
+        saveTasks();
+        displayTasks();
+    });
+     // Display existing subtasks
+    task.subtasks = task.subtasks || [];
+
+    task.subtasks.forEach(function(subtask) {
+
+        const subtaskItem = document.createElement("div");
+
+        const subtaskCheckbox = document.createElement("input");
+        subtaskCheckbox.type = "checkbox";
+        subtaskCheckbox.checked = subtask.completed;
+
+        const subtaskLabel = document.createElement("span");
+        subtaskLabel.textContent = subtask.name;
+
+        subtaskCheckbox.addEventListener("change", function() {
+            subtask.completed = subtaskCheckbox.checked;
+
+    // Check all subtasks
+    const completedCount = task.subtasks.filter(function(item) {
+    return item.completed === true;
+}).length;
+
+if (completedCount === task.subtasks.length) {
+    task.status = "Completed";
+}
+else if (completedCount > 0) {
+    task.status = "In Progress";
+}
+else {
+    task.status = "Pending";
+}
+task.updatedAt = new Date().toISOString();
+saveTasks();
+displayTasks();
+
+    // Update main task status
+   if (allCompleted) {
+    task.status = "Completed";
+}
+else if (completedCount > 0) {
+    task.status = "In Progress";
+}
+else {
+    task.status = "Pending";
+}  
+
+    task.updatedAt = new Date().toISOString();
+
+            saveTasks();
+            displayTasks();
+        });
+
+        subtaskItem.append(subtaskCheckbox, subtaskLabel);
+        subtaskSection.appendChild(subtaskItem);
+    });
+
+
         taskElement.append(
             title,
             description,
             details,
             deadline,
             statusSelect,
-            editBtn
+            editBtn,
+            subtaskSection
         );
 
         taskList.appendChild(taskElement);
