@@ -997,4 +997,25 @@ color:var(--cyan);
         width: 100%;
     }
 }
-    
+  /* css of separate  in progress division in the div*/  
+.pending-breakdown {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.pending-breakdown div {
+    flex: 1;
+}
+
+.pending-breakdown span {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.pending-breakdown p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 6px;
+}
