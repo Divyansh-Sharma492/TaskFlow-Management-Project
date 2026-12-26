@@ -47,6 +47,39 @@ const duplicate = tasks.some(function(task) {
         alert("Please select a valid deadline");
         return;
     } 
+    // Update existing task
+if (editTaskId !== null) {
+
+    const existingTask = tasks.find(function(task) {
+        return task.id === editTaskId;
+    });
+
+    if (!existingTask) {
+        alert("Task not found!");
+        return;
+    }
+
+    existingTask.name = taskName;
+    existingTask.description = description;
+    existingTask.category = category;
+    existingTask.priority = priority;
+    existingTask.deadline = deadline;
+    existingTask.updatedAt = new Date().toISOString();
+
+    editTaskId = null;
+    addTaskBtn.textContent = "Add Task";
+
+    saveTasks();
+    displayTasks();
+
+    taskInput.value = "";
+    taskDescription.value = "";
+    taskCategory.value = "";
+    taskPriority.value = "";
+    taskDeadline.value = "";
+
+    return;
+}
     //create the task object
 const task = {
         id: crypto.randomUUID(),
@@ -123,13 +156,20 @@ statusSelect.addEventListener("change", function() {
 
         const deadline = document.createElement("p");
         deadline.textContent = "Deadline: " + task.deadline;
+// Create Edit button
+const editBtn = document.createElement("button");
+editBtn.textContent = "Edit";
 
+editBtn.addEventListener("click", function() {
+    editTask(task.id);
+});
         taskElement.append(
             title,
             description,
             details,
             deadline,
-            statusSelect
+            statusSelect,
+            editBtn
         );
 
         taskList.appendChild(taskElement);
