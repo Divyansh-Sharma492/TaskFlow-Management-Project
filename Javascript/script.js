@@ -108,7 +108,9 @@ function displayTasks() {
         );
 
         taskList.appendChild(taskElement);
+    });
         updateDashboard();
+}
 // create the delete function  which  agree for our opinion either to delete it ir not
 function deleteTask(id) {
 
@@ -129,137 +131,7 @@ function deleteTask(id) {
 }// crud operations  are currently stores in   tasks array
 // they will get disappear when the browser refreshes unless we 
 //and for that  reason for persistance storage  we can implement local storage         //display tasks;
-        function displaytask(){
-        taskList.innerHTML = "";
-
-     if (tasks.length === 0) {
-
-        const emptyMessage = document.createElement("p");
-
-        emptyMessage.textContent = "No tasks available. Add your first task.";
-
-        taskList.appendChild(emptyMessage);
-
-        return;
-    }
-        }
-         tasks.forEach(function(task) {
-
-        // Create task card
-
-        const taskElement = document.createElement("div");
-
-        taskElement.className = "task-card";
- 
-        // Task title
-
-        const title = document.createElement("h3");
-         title.textContent =task.name;
-          // Task description
-
-        const description = document.createElement("p");
-
-        description.textContent = task.description;
-        
-
-        // Category
-
-        const category = document.createElement("span");
-
-        category.className = "task-category";
-
-        category.textContent = task.category;
-
-        // Priority
-
-        const priority = document.createElement("span");
-
-        priority.className = "task-priority";
-
-        priority.textContent = task.priority;
-
-        // Status
-        const statusSelect = document.createElement("select");
-
-        statusSelect.className = "task-status";
-
-        const statuses = ["Pending", "In Progress", "Completed"];
-
-        statuses.forEach(function(status) {
-            const option = document.createElement("option");
-
-            option.value = status;
-            option.textContent = status;
-
-            statusSelect.appendChild(option);
-});
-
-statusSelect.value = task.status || "Pending";
        
-// eventlistener of status management
-statusSelect.addEventListener("change", function() {
-
-    task.status = statusSelect.value;
-
-    task.updatedAt = new Date().toISOString();
-
-    saveTasks();
-
-    displayTasks();
-
-});
-        // Deadline
-
-        const deadline = document.createElement("p");
-
-        deadline.textContent = "Deadline: " + task.deadline;
-
-        // Task ID js
-
-        const taskId = document.createElement("small");
-       taskId.textContent = "Task ID: " + task.id;
-       // Edit Button
-
- const editBtn = document.createElement("button");
-
-editBtn.textContent = "Edit";
-
-editBtn.className = "edit-btn";
-
-editBtn.addEventListener("click", function() {
-    editTask(task.id);
-});
-//delete operation 
-const deleteBtn = document.createElement("button");
-
-deleteBtn.textContent = "Delete";
-deleteBtn.className = "delete-btn";
-
-deleteBtn.addEventListener("click", function() {
-    deleteTask(task.id);
-});
-
-
-        // Add elements to card
-         taskElement.append(
-            title,
-            description,
-            category,
-            priority,
-            statusSelect,
-            deadline,
-            taskId,
-            editBtn,
-            deleteBtn
-         );
-// add  to task list 
-        taskList.Child(taskElement);
-
-    
-
-   });
-    });
-}
 function editTask(id) {
 
     const task = tasks.find(function(task) {
@@ -285,5 +157,3 @@ function editTask(id) {
 function saveTasks() {
     localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
 }
- // Update analytics
-updateDashboard()

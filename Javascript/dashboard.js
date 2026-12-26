@@ -1,6 +1,10 @@
 function updateDashboard() {
+    console.log(".");
 
     const total = tasks.length;
+    console.log("Total Tasks:", total);
+console.log("All Tasks:", tasks);
+
 
     const completed = tasks.filter(function(task) {
         return task.status === "Completed";
