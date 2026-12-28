@@ -372,12 +372,28 @@ d-footer {
 /* Responsive layout */
 
 @media (max-width: 900px) {
+    .main{
+        grid-template-columns: 1fr;
+    }  .sidebars {
+        min-height: auto;
+        width: 100%;
+    }
+
+    .analytics-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .task-input {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     #taskList {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
+    
 
     .task-section {
         width: calc(100% - 24px);
@@ -392,6 +408,17 @@ d-footer {
     .task-input,
     #taskList {
         grid-template-columns: 1fr;
+    }
+    .sidebars {
+        min-height: auto;
+        padding: 12px;
+    }
+
+    .analytics-container {
+        grid-template-columns: 1fr;
+    } .main {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
 }
@@ -698,8 +725,8 @@ d-footer {
 }
 /* SIDEBARS*/
 .sidebars{
-    float:left;
-    width: 100px;
+    
+    width: 100%;
     min-height:650px;
     padding: 24px 14px;
     background: var(--sidebar);
@@ -758,7 +785,7 @@ d-footer {
 }
 
 .analytics-container {
-    margin-left: 0px;
+    margin: 0px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
@@ -770,19 +797,12 @@ d-footer {
 .analytics-card,
 .analytics-card{
     background : var(--surface);
-    padding : 20px;
+    padding : 22px;
     border-radius: 12px;
     box-shadow :var(--glow-blue);
     border : 1px solid var(--border);
     transition :0.3s ease;
-    margin-bottom :20px;
-    height : 200px;
-    width :100px;
-    gap :30px;
-    min-width: 0;
-    min-height:150px;
-    width:100%;
-
+  
 } 
 .analytics-line{display:block;
     background :var(--surface);
@@ -795,14 +815,14 @@ margin-bottom :20px;
 }
 .analytics-card h3{
     color :var(--cyan);
-    font-size:12px;
-    font-weight:500;
-    margin-bottom :12px; 
+    font-size:13px;
+    font-weight:600;
+    margin-bottom :14px; 
 }
 .analytics-card p{
     font-size:28px;
-    font-weight:700px;
-    color: var(--cyan);
+    font-weight:700;
+    color: #ffffff;
 
 }
 .analytics-card:hover {
@@ -811,6 +831,7 @@ margin-bottom :20px;
     box-shadow: var(--glow-cyan);
     transform: translateY(-4px);
 }
+
 /* CHARTS SECTIONS*/
 .analytics-charts{
     display :grid;
