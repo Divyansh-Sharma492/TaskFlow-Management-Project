@@ -785,9 +785,9 @@ d-footer {
 }
 
 .analytics-container {
-    margin: 0px;
+    margin: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
     align-items: stretch;
     width: 100%;
@@ -869,13 +869,17 @@ margin-bottom :20px;
 }
 .chart-header,
 .chart-header{
+    display: flex;
+    flex-direction: column;
     margin-bottom:18px;
     font-size:16px;
     font-weight:600;
+    padding: 0;
     margin-top: 20px;
-    border :2px solid black ;
-    height: 200px;
-    border-radius: 2px; 
+    height:auto ;
+    gap:8px;
+
+    
 }
 .chart-header h3{
     margin-left: 20px;
