@@ -3,347 +3,460 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> TaskFlow Management </title>
+    <title>TaskFlow Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <script src="Javascript/script.js"defer></script>
-    <script src ="Javascript/dashboard.js "defer></script>
-    <script src ="Javascript/localstorage.js"defer></script>
-    <script src ="Javascript/statusmanagement.js"defer ></script>
-    <script  src="Javascript/task.js" defer></script>
-    <!-- defer makes js execute after the html has been parsed
-     .1 it helps ensure your edit and add task event listener can find their
-     buttons
-     2 it prevents your dom elemnets from being accessed before they exist-->
-
+    <script src="Javascript/statusmanagement.js" defer></script>
+    <script src="Javascript/dashboard.js" defer></script>
+    <script src="Javascript/script.js" defer></script>
+    <script src="Javascript/localstorage.js" defer></script>
+    <script src="Javascript/task.js" defer></script>
 </head>
 <body>
-    <header class ="header-container">
-      <div class="logo"></div>
+    <!-- Ambient background glows -->
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <div class="header">
-        <b>TaskFlow Management</b>
-    </div>
-
-    <div class="profile">
-         <button class="notifications">
-            <span class="notification-dot"></span>
-        </button>
-
-        <div class="profile-avatar"></div>
-
-        <div class="profile-name">
-            <strong>Be confident</strong>
-            <small>Hey EDITH</small>
-        </div>
-         <span class="dropdown-arrow"></span>
-
-    </div>
-</header>
-    <!-- page heading -->
-    <div class ="page-heading"> 
-    <h2> Analytics  and Reports</h2>
-    <p> Detailed Insight of Your Tasks and Performance</p>
-    
-<!-- search bar-->
-<div class = "search-bar">
-    <input type="text" placeholder="Search tasks, projects">
-    <button>Search</button>
-</div>
-</div>
-<!--notifications-->
-
-<!--main content-->
-<main class="main">
-    
-    <!-- sidebar-->
-    <aside class ="sidebars sidebar" >
-        <ul>
-            <li><a href= "#">Dashboard</a></li>
-            <li><a href= "#">Projects</a></li>
-            <li><a href= "#">Tasks</a></li>
-            <li><a href= "#">Analytics</a></li>
-            <li> <a href ="#">Calender</a></li>
-            <li ><a href ="#">Reports</a></li>
-            <li> <a href ="#">Team</a></li>
-            <li><a href = "#">Messages</a></li>
-        </ul>
-        <p> General</p>
-<ul>
-    <li><a href= "settings.html">Settings</a></li>
-<li><a href= "help.html">Help</a></li>
-<li><a href= "logout.html">Logout</a></li>
-</ul>
-</aside>
-<div class ="dashboard-content">
-<!-- analytics content -->  
-     <section class ="analytics-container">
-        <div class ="analytics-card">
-            <h3>Task </h3>
-            <p id =completed-tasks>0%</p>
-        </div>
-     <div class ="analytics-card">
-            <h3>Average Response Time</h3>
-        <p>2 days</p>
-    </div>
-        <div class ="analytics-card">
-            <h3>Overdue Tasks</h3>
-            <p id = "overdueTasks">5</p>
-        </div>
-        <div class = "analytics-card">
-            <h3>Velocity</h3>
-            <p id =taskVelocity> 0%</p>
-        </div>
-         <div class="analytics-card">
-        <h3>Total Tasks</h3>
-        <p id="totalTasks">0</p>
-    </div>
-
-    <div class="analytics-card">
-        <h3>Completed Tasks</h3>
-        <p id="completedTasks">0</p>
-    </div>
-
- <div class="analytics-card">
-    <h3>Pending Tasks</h3>
-
-    <div class="pending-breakdown">
-        <div>
-            <span>Pending</span>
-            <p id="pendingTasks">0</p>
+    <!-- Top Header Bar -->
+    <header class="header-container">
+        <div class="brand-group">
+            <div class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <div class="header">
+                <b>TaskFlow Management</b>
+            </div>
+            <span class="topbar-divider" aria-hidden="true"></span>
+            <p class="header-subtitle">Detailed Insight of Your Tasks and Performance</p>
         </div>
 
-        <div>
-            <span>In Progress</span>
-            <p id="inProgressTasks">0</p>
+        <div class="topbar-actions">
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search tasks, projects" aria-label="Search tasks, projects">
+                <button type="button" id="searchBtn">Search</button>
+            </div>
+
+            <span class="topbar-divider" aria-hidden="true"></span>
+
+            <button type="button" class="notifications" id="notificationsBtn" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-dot" id="notificationDot"></span>
+            </button>
+
+            <div class="profile" id="profileMenu">
+                <div class="profile-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="avatarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b2667"/>
+                                <stop offset="100%" stop-color="#1a1f4d"/>
+                            </linearGradient>
+                            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#2c1e4a"/>
+                                <stop offset="100%" stop-color="#140d26"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="24" cy="24" r="24" fill="url(#avatarBg)"/>
+                        <path d="M10 38c2-8 7-11 14-11s12 3 14 11" fill="#4f46e5" opacity="0.9"/>
+                        <path d="M19 29h10l-5 8z" fill="#e0e7ff"/>
+                        <ellipse cx="24" cy="22" rx="10" ry="11" fill="#fde2d5"/>
+                        <path d="M12 22c0-9 5-14 12-14s12 5 12 14c-1-4-3-7-5-8-1 4-4 6-7 6-4 0-6-2-7-5-2 1-4 4-5 7z" fill="url(#hairGrad)"/>
+                        <path d="M12 21c-1 6 0 11 2 14l2-9zM36 21c1 6 0 11-2 14l-2-9z" fill="url(#hairGrad)"/>
+                        <circle cx="20" cy="22.5" r="1.4" fill="#1f1635"/>
+                        <circle cx="28" cy="22.5" r="1.4" fill="#1f1635"/>
+                        <path d="M21.5 26.5c1.5 1.3 3.5 1.3 5 0" stroke="#c06c84" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                        <circle cx="17.5" cy="24.5" r="1.6" fill="#f9a8d4" opacity="0.45"/>
+                        <circle cx="30.5" cy="24.5" r="1.6" fill="#f9a8d4" opacity="0.45"/>
+                    </svg>
+                </div>
+                <div class="profile-name">
+                    <strong>Be confident</strong>
+                    <small>Hey EDITH</small>
+                </div>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
         </div>
-    </div>
-</div>
+    </header>
 
-<div class="analytics-card">
-    <h3>Development Errors</h3>
-    <p id="developmentErrors">0</p>
-    <button id="fixErrorBtn">Fix Error</button>
+    <!-- Main App Shell -->
+    <main class="main">
+        <!-- Sidebar -->
+        <aside class="sidebars sidebar" aria-label="Primary navigation">
+            <ul class="nav-list">
+                <li>
+                    <a href="#dashboard" class="active" data-section="dashboard">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#projects" data-section="projects">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                        <span>Projects</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#tasks" data-section="tasks">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m4 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 16h8"/></svg>
+                        <span>Tasks</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#analytics" data-section="analytics">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#calendar" data-section="calendar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Calendar</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#reports" data-section="reports">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#team" data-section="team">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Team</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#messages" data-section="messages">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Messages</span>
+                    </a>
+                </li>
+            </ul>
 
-</div>
+            <div class="sidebar-divider"></div>
+            <p class="sidebar-section-title">General</p>
+            <ul class="nav-list">
+                <li>
+                    <a href="#settings" data-section="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#help" data-section="help">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Help</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#logout" data-section="logout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
 
-<div class="analytics-card">
-    <h3>Tasks to Fix</h3>
-    <p id="tasksToFix">0</p>
-</div>
+            <div class="sidebar-wave" aria-hidden="true"></div>
+        </aside>
 
-     </section>
-        <!-- my task layout task workspace-->
-         <section class="task-section">
-        <div class="task-heading">
-           <div>
+        <!-- Dashboard Content -->
+        <div class="dashboard-content" id="dashboard">
+            <div class="page-heading">
+                <h1>Analytics and Reports</h1>
+            </div>
 
-    <h2>My Tasks</h2>
-    <p> Manage ,Organize and Track your Productivity</p>
-</div>
- <span class="workspace-label">TASK WORKSPACE</span>
-    </div>
-    <div class="task-input">
-
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter your task"
-        >
-        <textarea id ="taskDescription"
-        placeholder="enter the description"
-        ></textarea>
-
-        <select id="taskCategory">
-            <option value ="">select category</option>
-
-            <option value="Design">Design</option>
-            <option value="Development">Development</option>
-            <option value="Testing">Testing</option>
-            <option value="Documentation">Documentation</option>
-        </select>
-        <select id ="taskPriority">
-            <option value="">select priority</option>
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
-        </select>
-        
-
-        <input type="date" id="taskDeadline">
-
-        <button id="addTaskBtn">Add Task</button>
-
-    </div>
-<div class="task-controls">
-
-    <select id="sortTasks">
-        <option value="">Sort Tasks</option>
-        <option value="earliest">Earliest Deadline</option>
-        <option value="latest">Latest Deadline</option>
-    </select>
-    <select id="filterCategory">
-    <option value="">All Categories</option>
-    <option value="Design">Design</option>
-    <option value="Development">Development</option>
-    <option value="Testing">Testing</option>
-    <option value="Documentation">Documentation</option>
-</select>
-
-</div>
-
-    <div id="taskList"></div>
-    </section>
-    <div class="analytics-charts">
-
-        <!-- analytics line chart-->
-        
-        <section class="analytics-line">
-        
-            <h3>Successful Completion Rate</h3>
-           <p id = "completionRate">90%</p>
-        
-        </section>
-
-           <!-- charts -->
-            <div class="charts">
-
-                <div class="chart-header">
-                    <h3>Monthly Task Completion</h3>
-                    <p></p>
+            <!-- 4 KPI Cards Row -->
+            <section class="analytics-container" aria-label="Key metrics">
+                <div class="analytics-card kpi-blue">
+                    <div class="kpi-icon-wrap blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="kpi-body">
+                        <h3>Task Completion Rate</h3>
+                        <p id="completed-tasks">0%</p>
+                        <span class="kpi-trend positive" id="completionTrend">0 of 0 done</span>
+                    </div>
+                    <svg class="kpi-sparkline" id="sparkCompletion" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
                 </div>
 
-                <canvas id="monthlyChart"></canvas>
-
-            </div>
-
-        
-        
-        <!--efficiency chart->-->
-        <div class = "chart-card">
-            <div class ="chart-header">
-                    <h3>Efficiency Chart</h3>
-                    <p>Task completion trends over one month</p>
-              </div>
-                <canvas id="efficiencyChart"></canvas>
-            </div>
-       
-
-       
-         <!-- bottom section-->
-         <section  class = "bottom-section">
- <!-- quick insights-->
-         <div class="insights-card">
-        <div class="section-heading">
-            <h3>Quick Insights</h3>
-            <p>Get a quick overview of your task performance</p>
-        </div>
-    </div>
-          <!-- doughnut chart productivity chart-->
-            <div  class = " productivity-card">
-                <div class = " section-heading">
-                    <h3>Productivity Chart</h3>
-                    <p>Task completion trends by week days </p>
+                <div class="analytics-card kpi-purple">
+                    <div class="kpi-icon-wrap purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                    </div>
+                    <div class="kpi-body">
+                        <h3>Average Response Time</h3>
+                        <p id="avgResponseTime">—</p>
+                        <span class="kpi-trend neutral" id="responseTrend">No completed yet</span>
+                    </div>
+                    <svg class="kpi-sparkline" id="sparkResponse" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
                 </div>
-               <div class="productivity-chart" >
-                <canvas id="productivityChart">
 
-                </canvas>
-               </div>
-            </div >
-               <!-- tasks by category card-->
-               <div class ="category-card">
-                <div class = "category-heading">
-                <div>
-        <h2>Tasks by Category</h2>
+                <div class="analytics-card kpi-orange">
+                    <div class="kpi-icon-wrap orange">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+                    </div>
+                    <div class="kpi-body">
+                        <h3>Overdue Tasks</h3>
+                        <p id="overdueTasks">0</p>
+                        <span class="kpi-trend positive" id="overdueTrend">✓ None overdue</span>
+                    </div>
+                    <svg class="kpi-sparkline" id="sparkOverdue" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
 
-        <p>
-            Track your work across different areas
-        </p>
-    </div>
+                <div class="analytics-card kpi-cyan">
+                    <div class="kpi-icon-wrap cyan">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                    </div>
+                    <div class="kpi-body">
+                        <h3>Velocity</h3>
+                        <p id="taskVelocity">0%</p>
+                        <span class="kpi-trend positive" id="velocityTrend">0 in progress</span>
+                    </div>
+                    <svg class="kpi-sparkline" id="sparkVelocity" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+            </section>
 
-    <span class="workspace-label">
-        CATEGORY OVERVIEW
-    </span>
+            <!-- My Tasks Workspace -->
+            <section class="task-section" id="tasksSection">
+                <div class="task-heading">
+                    <div class="task-heading-left">
+                        <div class="task-title-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                <polyline points="9 14 11 16 15 12"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2>My Tasks</h2>
+                            <p>Manage, organize and track your productivity</p>
+                        </div>
+                    </div>
 
-</div>
-            
-            
-        
-                <div  class = "category-chart">
-<div class="category-item">
-            <div class="category-info">
-                <span>Design</span>
-                <span class="category-count">Design tasks</span>
+                    <div class="task-heading-right">
+                        <div class="task-controls">
+                            <select id="sortTasks" aria-label="Sort tasks">
+                                <option value="">Sort Tasks</option>
+                                <option value="earliest">Earliest Deadline</option>
+                                <option value="latest">Latest Deadline</option>
+                            </select>
+                            <select id="filterCategory" aria-label="Filter by category">
+                                <option value="">All Categories</option>
+                                <option value="Design">Design</option>
+                                <option value="Development">Development</option>
+                                <option value="Testing">Testing</option>
+                                <option value="Documentation">Documentation</option>
+                            </select>
+                        </div>
+                        <button type="button" class="workspace-label" id="workspaceToggle">TASK WORKSPACE</button>
+                    </div>
+                </div>
+
+                <!-- Single-row task creation bar -->
+                <div class="task-input">
+                    <div class="input-with-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                        </svg>
+                        <input type="text" id="taskInput" placeholder="Enter task title" aria-label="Task title">
+                    </div>
+
+                    <div class="input-with-icon input-desc">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                            <circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>
+                        </svg>
+                        <textarea id="taskDescription" rows="1" placeholder="Describe your task" aria-label="Task description"></textarea>
+                    </div>
+
+                    <div class="input-with-icon select-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <select id="taskCategory" aria-label="Select category">
+                            <option value="">Select Category</option>
+                            <option value="Design">Design</option>
+                            <option value="Development">Development</option>
+                            <option value="Testing">Testing</option>
+                            <option value="Documentation">Documentation</option>
+                        </select>
+                    </div>
+
+                    <div class="input-with-icon select-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        <select id="taskPriority" aria-label="Select priority">
+                            <option value="">Select Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="input-with-icon date-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <input type="date" id="taskDeadline" aria-label="Select deadline">
+                    </div>
+
+                    <button type="button" id="addTaskBtn">+ Create Task</button>
+                </div>
+
+                <div id="taskList"></div>
+            </section>
+
+            <!-- Bottom 2-Column Charts Row -->
+            <div class="analytics-charts">
+                <section class="analytics-line">
+                    <div class="line-card-left">
+                        <div class="line-card-title">
+                            <svg class="trophy-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                            </svg>
+                            <h3>Successful Completion Rate</h3>
+                        </div>
+                        <div class="line-metric-row">
+                            <p id="completionRate">0%</p>
+                            <span class="kpi-trend positive" id="rateTrend">0 done · 0 active</span>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="legend-dot completed"></i>Completed</span>
+                            <span><i class="legend-dot in-progress"></i>+ In Progress</span>
+                        </div>
+                    </div>
+                    <div class="line-chart-wrap">
+                        <svg id="completionLineChart" viewBox="0 0 380 120" preserveAspectRatio="none" aria-label="Successful completion trend"></svg>
+                    </div>
+                </section>
+
+                <div class="charts">
+                    <div class="chart-header">
+                        <div class="chart-title-wrap">
+                            <svg class="bars-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <rect x="4" y="13" width="4" height="7" rx="1"/>
+                                <rect x="10" y="8" width="4" height="12" rx="1"/>
+                                <rect x="16" y="4" width="4" height="16" rx="1"/>
+                            </svg>
+                            <h3>Monthly Task Completion</h3>
+                        </div>
+                        <div class="chart-header-actions">
+                            <div class="chart-legend">
+                                <span><i class="legend-dot completed"></i>Done</span>
+                                <span><i class="legend-dot in-progress"></i>Active</span>
+                            </div>
+                            <button type="button" class="view-details-btn" id="viewDetailsBtn">View Details →</button>
+                        </div>
+                    </div>
+                    <div class="monthly-canvas-wrap">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
             </div>
-            <div class="category-track">
-                <div class="category-progress design"></div>
-            </div>
+
+            <!-- Extended Analytics Panel (toggled via View Details / Analytics / Reports) -->
+            <section class="extended-analytics" id="extendedAnalytics" aria-label="Detailed analytics" hidden>
+                <div class="extended-header">
+                    <div>
+                        <h2>Detailed Breakdown &amp; Insights</h2>
+                        <p>Live metrics derived from your workspace tasks</p>
+                    </div>
+                    <button type="button" class="workspace-label" id="closeDetailsBtn">HIDE DETAILS</button>
+                </div>
+
+                <div class="extended-kpi-grid">
+                    <div class="mini-stat-card">
+                        <h3>Total Tasks</h3>
+                        <p id="totalTasks">0</p>
+                    </div>
+                    <div class="mini-stat-card">
+                        <h3>Completed Tasks</h3>
+                        <p id="completedTasks">0</p>
+                    </div>
+                    <div class="mini-stat-card">
+                        <h3>Pending Tasks</h3>
+                        <div class="pending-breakdown">
+                            <div>
+                                <span>Pending</span>
+                                <p id="pendingTasks">0</p>
+                            </div>
+                            <div>
+                                <span>In Progress</span>
+                                <p id="inProgressTasks">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mini-stat-card error-card">
+                        <div>
+                            <h3>Development Errors</h3>
+                            <p id="developmentErrors">0</p>
+                        </div>
+                        <button type="button" id="fixErrorBtn">Fix Error</button>
+                    </div>
+                    <div class="mini-stat-card">
+                        <h3>Tasks to Fix</h3>
+                        <p id="tasksToFix">0</p>
+                    </div>
+                </div>
+
+                <div class="bottom-section">
+                    <div class="chart-card">
+                        <div class="section-heading">
+                            <h3>Efficiency Chart</h3>
+                            <p>Task completion trends over one month</p>
+                        </div>
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+
+                    <div class="productivity-card">
+                        <div class="section-heading">
+                            <h3>Productivity Chart</h3>
+                            <p>Task completion trends by weekdays</p>
+                        </div>
+                        <div class="productivity-chart">
+                            <canvas id="productivityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="insights-card">
+                        <div class="section-heading">
+                            <h3>Quick Insights</h3>
+                            <p>Overview of your task performance</p>
+                        </div>
+                        <div id="quickInsightsList" class="insights-list"></div>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-heading">
+                        <div>
+                            <h2>Tasks by Category</h2>
+                            <p>Track your work across different areas</p>
+                        </div>
+                        <span class="workspace-label">CATEGORY OVERVIEW</span>
+                    </div>
+                    <div class="category-chart" id="categoryBreakdown"></div>
+                </div>
+            </section>
         </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Development</span>
-                <span class="category-count">Development tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress development"></div>
-            </div>
-        </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Testing</span>
-                <span class="category-count">Testing tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress testing"></div>
-            </div>
-        </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Documentation</span>
-                <span class="category-count">Documentation tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress documentation"></div>
-            </div>
-        </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Deployment</span>
-                <span class="category-count">Deployment tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress deployment"></div>
-            </div>
-        </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Maintenance</span>
-                <span class="category-count">Maintenance tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress maintenance"></div>
-            </div>
-        </div>
-
-        <div class="category-item">
-            <div class="category-info">
-                <span>Data Structures and Algorithms</span>
-                <span class="category-count">DSA tasks</span>
-            </div>
-            <div class="category-track">
-                <div class="category-progress dsa">
-             </div>
-             </div>
-         </div>
-         </div>
-        </div>
-    </section>
-</div>
     </main>
-    </body>
+
+    <!-- Subtle toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
